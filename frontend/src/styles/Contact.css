@@ -1,0 +1,82 @@
+.contact {
+  min-height: 100vh;
+  padding: calc(var(--nav-h) + 64px) 24px 64px;
+}
+
+.contact-inner {
+  max-width: 1072px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-intro, .contact-form { animation: contact-rise 0.7s ease both; }
+.contact-form { animation-delay: 0.15s; }
+
+.contact h1 {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+}
+.contact-intro p { margin-top: 24px; color: var(--muted); max-width: 40ch; font-size: 1.125rem; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.contact-form label { font-weight: 500; margin-bottom: 6px; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--gold); }
+.contact-form textarea { resize: vertical; margin-bottom: 4px; }
+
+.char-count { align-self: flex-end; color: var(--muted); font-size: 0.8rem; margin-bottom: 16px; }
+
+.contact-form button {
+  padding: 14px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--gold);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+.contact-form button:hover { background: var(--gold-light); }
+.contact-form button:disabled { opacity: 0.6; cursor: wait; }
+
+.form-status { margin-top: 16px; min-height: 1.65em; }
+.form-status.success { color: #8fd3a4; }
+.form-status.error { color: #f29b8c; }
+
+@keyframes contact-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 800px) {
+  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .contact-form { padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-intro, .contact-form { animation: none; }
+}
