@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/#work' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Projects', to: '/projects'},
 ];
 
 function Navbar() {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import '../styles/Home.css';
+import HomeExtra from '../component/HomeExtra.jsx'
 
 const SERVICES = [
   {
@@ -113,6 +114,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <HomeExtra />
     </main>
   );
 }

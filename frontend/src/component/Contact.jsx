@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import whatsappIcon from '../assets/whatsapp.svg';
 import '../styles/Contact.css';
-
+import Popup from './Popup';
 const EMPTY = { name: '', email: '', message: '' };
 const MAX_MESSAGE = 1000;
 
@@ -8,6 +9,7 @@ export default function Contact() {
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState({ type: '', text: '' });
   const [sending, setSending] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -32,7 +34,7 @@ export default function Contact() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setStatus({ type: 'success', text: 'Message sent. Thanks for reaching out!' });
+        setShowPopup(true);
         setFormData(EMPTY);
       } else {
         setStatus({ type: 'error', text: data.error || 'Something went wrong. Please try again.' });
@@ -96,11 +98,26 @@ export default function Contact() {
           <button type="submit" disabled={sending}>
             {sending ? 'Sending…' : 'Send message'}
           </button>
-
+          
           <p className={`form-status ${status.type}`} role="status">
             {status.text}
           </p>
         </form>
+        
+        <Popup open={showPopup} onClose={() => setShowPopup(false)} />
+      </div>
+      <div className="footer">
+      <span className='whats-text'>WhatsApp Me</span>
+      <div className="whatsapp-me">
+          <a
+            href="https://wa.me/918960018140"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contact me on WhatsApp"
+          >
+            <img src={whatsappIcon} alt="" />
+          </a>
+        </div>
       </div>
     </main>
   );
